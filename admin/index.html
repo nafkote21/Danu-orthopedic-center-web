@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Danu Orthopedic Center</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="toast hidden" id="toast"></div>
+
+  <div class="login-container" id="loginContainer">
+    <div class="card">
+      <h2>🔐 Admin Login</h2>
+      <p>Please enter your credentials to access the admin panel.</p>
+      <form id="loginForm">
+        <div>
+          <label for="admin-email">Email Address</label>
+          <input type="email" id="admin-email" placeholder="admin@danuortho.com" required />
+        </div>
+        <div>
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary">🚀 Login</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-container hidden" id="adminContainer">
+    <div class="topbar">
+      <h1>Danu Hospital Admin Panel</h1>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" type="button" id="logout-btn">🚪 Logout</button>
+      </div>
+    </div>
+
+    <div class="admin-nav">
+      <button class="nav-tab active" data-tab="settings">⚙️ Settings</button>
+      <button class="nav-tab" data-tab="social">📱 Social Media</button>
+      <button class="nav-tab" data-tab="submissions">📨 Submissions</button>
+      <button class="nav-tab" data-tab="doctors">👨‍⚕️ Doctors</button>
+    </div>
+
+    <div class="card admin-section active" id="settings-section">
+      <h2>⚙️ Website Settings</h2>
+      <p>Edit your website content below. Changes will appear instantly on your website!</p>
+      <form id="contentForm">
+        <div class="form-grid">
+          <div>
+            <label>Logo Image</label>
+            <div class="photo-upload">
+              <input type="file" id="brand-logo-upload" accept="image/*" />
+              <input type="hidden" id="brand-logo-data" />
+              <div class="photo-preview" id="brand-logo-preview">
+                <img src="" alt="Logo preview" />
+                <p>📷 Click to upload a logo image (PNG/SVG)</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="brand-logo-clear">Remove Logo Image</button>
+            </div>
+          </div>
+          <div>
+            <label for="brand-name">Brand Name</label>
+            <input type="text" id="brand-name" placeholder="Danu" />
+          </div>
+        </div>
+        <div>
+          <label for="brand-tagline">Tagline</label>
+          <input type="text" id="brand-tagline" placeholder="Orthopedic Center" />
+        </div>
+        <div>
+          <label for="hero-tagline">Hero Section Tagline</label>
+          <input type="text" id="hero-tagline" placeholder="Trusted Orthopedic Excellence" />
+        </div>
+        <div>
+          <label for="hero-title">Hero Title</label>
+          <textarea id="hero-title" rows="2" placeholder="Restoring Movement, Rebuilding Lives."></textarea>
+        </div>
+        <div>
+          <label for="hero-description">Hero Description</label>
+          <textarea id="hero-description" rows="3" placeholder="Danu Orthopedic Center delivers world-class bone, joint, and spine care..."></textarea>
+        </div>
+        <div>
+          <label for="hero-phone">Hero Phone Number</label>
+          <input type="tel" id="hero-phone" placeholder="+251 911 234 567" />
+        </div>
+        <div>
+          <label for="hero-image">Hero Background Image URL</label>
+          <input type="url" id="hero-image" placeholder="https://images.unsplash.com/photo-..." />
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="hero-patients">Patients Count</label>
+            <input type="text" id="hero-patients" placeholder="5000+" />
+          </div>
+          <div>
+            <label for="hero-specialists">Specialists Count</label>
+            <input type="text" id="hero-specialists" placeholder="25+" />
+          </div>
+        </div>
+        <div>
+          <label for="about-description">About Description</label>
+          <textarea id="about-description" rows="3" placeholder="We are dedicated to restoring movement and improving lives..."></textarea>
+        </div>
+        <div>
+          <label for="contact-title">Contact Page Title</label>
+          <input type="text" id="contact-title" placeholder="Get in Touch" />
+        </div>
+        <div>
+          <label for="contact-description">Contact Description</label>
+          <textarea id="contact-description" rows="2" placeholder="Book an appointment, request a second opinion..."></textarea>
+        </div>
+        <div>
+          <label for="contact-services">Services shown in contact form (one per line)</label>
+          <textarea id="contact-services" rows="4" placeholder="Joint Replacement&#10;Spine Surgery&#10;Sports Medicine"></textarea>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="contact-phone">Contact Phone</label>
+            <input type="tel" id="contact-phone" placeholder="+251 911 234 567" />
+          </div>
+          <div>
+            <label for="contact-emergency">Emergency Phone</label>
+            <input type="tel" id="contact-emergency" placeholder="+251 912 345 678" />
+          </div>
+          <div>
+            <label for="contact-email">Contact Email</label>
+            <input type="email" id="contact-email" placeholder="info@danuorthopedic.com" />
+          </div>
+          <div>
+            <label for="contact-location">Location</label>
+            <input type="text" id="contact-location" placeholder="Bole Sub-city, Addis Ababa, Ethiopia" />
+          </div>
+        </div>
+        <div>
+          <label for="cta-title">Call to Action Title</label>
+          <input type="text" id="cta-title" placeholder="Ready to Live Pain-Free?" />
+        </div>
+        <div>
+          <label for="cta-subtitle">Call to Action Subtitle</label>
+          <textarea id="cta-subtitle" rows="2" placeholder="Schedule your consultation today..."></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit" name="save_settings" value="1">💾 Save All Changes</button>
+      </form>
+    </div>
+
+    <div class="card admin-section" id="social-section">
+      <h2>📱 Social Media</h2>
+      <p>Configure your social media links for the website footer.</p>
+      <div class="form-grid">
+        <div>
+          <label for="social-facebook">Facebook URL</label>
+          <div class="input-row">
+            <input type="url" id="social-facebook" placeholder="https://facebook.com/danu" />
+            <button type="button" class="btn btn-ghost btn-sm" data-open-url="social-facebook">Open</button>
+          </div>
+        </div>
+        <div>
+          <label for="social-telegram">Telegram URL</label>
+          <div class="input-row">
+            <input type="url" id="social-telegram" placeholder="https://t.me/danu" />
+            <button type="button" class="btn btn-ghost btn-sm" data-open-url="social-telegram">Open</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label for="social-instagram">Instagram URL</label>
+          <div class="input-row">
+            <input type="url" id="social-instagram" placeholder="https://instagram.com/danu" />
+            <button type="button" class="btn btn-ghost btn-sm" data-open-url="social-instagram">Open</button>
+          </div>
+        </div>
+        <div>
+          <label for="social-youtube">YouTube URL</label>
+          <div class="input-row">
+            <input type="url" id="social-youtube" placeholder="https://youtube.com/@danu" />
+            <button type="button" class="btn btn-ghost btn-sm" data-open-url="social-youtube">Open</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit" form="contentForm">💾 Save Social Media</button>
+    </div>
+
+    <div class="card admin-section" id="submissions-section">
+      <h2> Contact Form Submissions</h2>
+      <div id="submissions-container">
+        <p>No submissions yet.</p>
+      </div>
+      <div class="submissions-actions">
+        <button class="btn btn-ghost" id="clear-submissions">🗑️ Clear All</button>
+      </div>
+      <button class="btn btn-primary" type="submit" form="contentForm">💾 Save Submissions</button>
+    </div>
+
+    <div class="card admin-section" id="doctors-section">
+      <h2>👨‍⚕️ Manage Doctors</h2>
+      <div id="doctors-management">
+        <div class="doctors-list" id="doctors-list">
+          <!-- Doctors will be loaded here -->
+        </div>
+        <div class="doctors-actions">
+          <button class="btn btn-primary" onclick="window.openDoctorModal()">+ Add New Doctor</button>
+          <button class="btn btn-primary" type="submit" form="contentForm">💾 Save Doctors</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doctor Edit Modal -->
+    <div id="doctor-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="doctor-modal-title">Add New Doctor</h3>
+          <button class="modal-close" onclick="window.closeDoctorModal()">×</button>
+        </div>
+        <form id="doctor-form" class="doctor-form">
+          <input type="hidden" id="doctor-id" />
+          <div class="form-grid">
+            <div>
+              <label for="doctor-name">Full Name</label>
+              <input type="text" id="doctor-name" placeholder="Dr. Jane Smith" required />
+            </div>
+            <div>
+              <label for="doctor-specialty">Specialty</label>
+              <input type="text" id="doctor-specialty" placeholder="Orthopedic Surgeon" required />
+            </div>
+          </div>
+          <label for="doctor-bio">About the Doctor</label>
+          <textarea id="doctor-bio" rows="3" placeholder="Brief description of doctor's experience and expertise..." required></textarea>
+          <div class="form-grid">
+            <div>
+              <label for="doctor-linkedin">LinkedIn Profile (optional)</label>
+              <input type="url" id="doctor-linkedin" placeholder="https://linkedin.com/in/..." />
+            </div>
+            <div>
+              <label for="doctor-email">Email Address</label>
+              <input type="email" id="doctor-email" placeholder="doctor@example.com" />
+            </div>
+          </div>
+          <label for="doctor-photo">Professional Photo</label>
+          <div class="photo-upload">
+            <input type="file" id="doctor-photo" accept="image/*" />
+            <input type="hidden" id="doctor-photo-data" name="doctor-photo-data" />
+            <div class="photo-preview" id="doctor-photo-preview">
+              <img src="" alt="Photo preview" />
+              <p>📷 Click to upload a professional photo</p>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" onclick="window.closeDoctorModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Doctor</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🔄 Reset to Defaults</h3>
+      <p>Reset all content to the original default values. This cannot be undone!</p>
+      <button class="btn btn-ghost" id="reset-btn">⚠️ Reset to Defaults</button>
+    </div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
